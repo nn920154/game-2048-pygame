@@ -1,4 +1,4 @@
-"""Логика игрового поля 2048. Этот модуль не зависит от Pygame."""
+
 
 import random
 
@@ -6,7 +6,7 @@ from game_2048.settings import GRID_SIZE
 
 
 class Board:
-    """Хранит клетки и выполняет перемещения и объединения плиток."""
+    
 
     def __init__(self):
         self.grid = []
@@ -15,7 +15,7 @@ class Board:
         self.reset()
 
     def reset(self):
-        """Создаёт новое пустое поле и добавляет две стартовые плитки."""
+        
         self.grid = [
             [0 for _ in range(GRID_SIZE)]
             for _ in range(GRID_SIZE)
@@ -26,10 +26,7 @@ class Board:
         self.add_random_tile()
 
     def add_random_tile(self):
-        """Добавляет 2 или 4 в случайную свободную клетку.
-
-        Возвращает (строка, столбец, значение) или None, если места нет.
-        """
+        
         empty_cells = []
 
         for row in range(GRID_SIZE):
@@ -70,10 +67,7 @@ class Board:
         return merged, gained_score
 
     def _process_line(self, coordinates, old_grid, new_grid):
-        """Перемещает одну линию и записывает траектории плиток.
-
-        coordinates идут от края, к которому выполняется сдвиг.
-        """
+        
         source_tiles = []
 
         for row, col in coordinates:
@@ -132,10 +126,8 @@ class Board:
         return gained_score
 
     def move(self, direction):
-        """Сдвигает поле и сохраняет данные для анимации.
-
-        Возвращает (поле_изменилось, заработанные_очки).
-        """
+       
+    
         if direction not in ("left", "right", "up", "down"):
             raise ValueError(f"Неизвестное направление: {direction}")
 
@@ -180,7 +172,7 @@ class Board:
         return changed, gained_score
 
     def can_move(self):
-        """Возвращает True, если есть пустая клетка или пара для объединения."""
+        
         for row in range(GRID_SIZE):
             for col in range(GRID_SIZE):
                 if self.grid[row][col] == 0:
@@ -201,5 +193,5 @@ class Board:
         return False
 
     def has_won(self):
-        """Проверяет, появилась ли плитка со значением 2048."""
+        
         return any(2048 in row for row in self.grid)
