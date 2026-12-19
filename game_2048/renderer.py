@@ -1,10 +1,8 @@
-"""Анимированная отрисовка современной версии 2048 на Pygame."""
+"""Анимированная отрисовка современной версии 2048 на Pygame"""
 
 import math
 import pygame
-
 from game_2048 import settings
-
 
 def clamp(value, minimum=0.0, maximum=1.0):
     return max(minimum, min(maximum, value))
