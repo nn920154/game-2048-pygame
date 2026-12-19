@@ -118,7 +118,7 @@ class Game:
                 merge["value"], settings.ACCENT_CYAN
             )
 
-            # Радиальная волна вокруг объединённой плитки.
+            
             self.merge_rings.append({
                 "x": center_x,
                 "y": center_y,
@@ -128,62 +128,62 @@ class Game:
             })
 
             for _ in range(12):
-                            angle = random.uniform(0, 6.28318)
-                            speed = random.uniform(65, 190)
-                            self.particles.append({
-                                "x": center_x,
-                                "y": center_y,
-                                "vx": math.cos(angle) * speed,
-                                "vy": math.sin(angle) * speed,
-                                "life": settings.PARTICLE_LIFETIME,
-                                "max_life": settings.PARTICLE_LIFETIME,
-                                "size": random.randint(2, 5),
-                                "color": particle_color,
-                            })
+                angle = random.uniform(0, 6.28318)
+                speed = random.uniform(65, 190)
+                self.particles.append({
+                    "x": center_x,
+                    "y": center_y,
+                    "vx": math.cos(angle) * speed,
+                    "vy": math.sin(angle) * speed,
+                    "life": settings.PARTICLE_LIFETIME,
+                    "max_life": settings.PARTICLE_LIFETIME,
+                    "size": random.randint(2, 5),
+                    "color": particle_color,
+                })
             
     def update(self, dt):
-                    if self.new_score_flash > 0:
-                        self.new_score_flash = max(0.0, self.new_score_flash - dt)
+        if self.new_score_flash > 0:
+            self.new_score_flash = max(0.0, self.new_score_flash - dt)
             
-                    if self.animation_phase == "move":
-                        self.animation_time += dt
+        if self.animation_phase == "move":
+            self.animation_time += dt
             
-                        if self.animation_time >= settings.MOVE_ANIMATION_DURATION:
-                            self.animation_phase = "effects"
-                            self.animation_time = 0.0
-                            self._create_merge_particles()
+            if self.animation_time >= settings.MOVE_ANIMATION_DURATION:
+                self.animation_phase = "effects"
+                self.animation_time = 0.0
+                self._create_merge_particles()
             
-                    elif self.animation_phase == "effects":
-                        self.animation_time += dt
+        elif self.animation_phase == "effects":
+            self.animation_time += dt
             
-                        duration = max(
-                            settings.SPAWN_ANIMATION_DURATION,
-                            settings.MERGE_ANIMATION_DURATION,
-                        )
-                        if self.animation_time >= duration:
-                            self.animation_phase = None
-                            self.animation_time = 0.0
-                            self.move_animations = []
-                            self.spawn_tile = None
-                            self.merge_targets = []
+            duration = max(
+                settings.SPAWN_ANIMATION_DURATION,
+                settings.MERGE_ANIMATION_DURATION,
+            )
+            if self.animation_time >= duration:
+                self.animation_phase = None
+                self.animation_time = 0.0
+                self.move_animations = []
+                self.spawn_tile = None
+                self.merge_targets = []
             
-                    alive_particles = []
-                    for particle in self.particles:
-                        particle["life"] -= dt
-                        if particle["life"] <= 0:
-                            continue
+        alive_particles = []
+        for particle in self.particles:
+            particle["life"] -= dt
+            if particle["life"] <= 0:
+                continue
             
-                        particle["x"] += particle["vx"] * dt
-                        particle["y"] += particle["vy"] * dt
-                        particle["vx"] *= max(0.0, 1.0 - 1.8 * dt)
-                        particle["vy"] += 250 * dt
-                        alive_particles.append(particle)
+            particle["x"] += particle["vx"] * dt
+            particle["y"] += particle["vy"] * dt
+            particle["vx"] *= max(0.0, 1.0 - 1.8 * dt)
+            particle["vy"] += 250 * dt
+            alive_particles.append(particle)
             
-                    self.particles = alive_particles
+        self.particles = alive_particles
             
-                    alive_rings = []
-                    for ring in self.merge_rings:
-                        ring["life"] -= dt
-                        if ring["life"] > 0:
-                            alive_rings.append(ring)
-                    self.merge_rings = alive_rings
+        alive_rings = []
+        for ring in self.merge_rings:
+            ring["life"] -= dt
+            if ring["life"] > 0:
+                alive_rings.append(ring)
+        self.merge_rings = alive_rings
