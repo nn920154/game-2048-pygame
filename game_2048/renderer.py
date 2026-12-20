@@ -110,60 +110,19 @@ class Renderer:
     def _draw_background(self):
         self.screen.fill(settings.BACKGROUND_COLOR)
 
-        glow_layer = pygame.Surface(
-            (settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT),
-            pygame.SRCALPHA,
-        )
-
-        drift_x = int(math.sin(self.elapsed * 0.32) * 28)
-        drift_y = int(math.cos(self.elapsed * 0.25) * 24)
-
-        pygame.draw.circle(
-            glow_layer,
-            (70, 95, 190, 24),
-            (105 + drift_x, 155 + drift_y),
-            220,
-        )
-        pygame.draw.circle(
-            glow_layer,
-            (32, 156, 169, 19),
-            (720 - drift_x, 720 - drift_y),
-            255,
-        )
-        pygame.draw.circle(
-            glow_layer,
-            (114, 75, 185, 16),
-            (640, 115 + drift_y),
-            165,
-        )
-
-        self.screen.blit(glow_layer, (0, 0))
-
-        for index in range(24):
-            x = (index * 137 + 41) % settings.SCREEN_WIDTH
-            y = (index * 211 + 93) % settings.SCREEN_HEIGHT
-            alpha = 55 + int(22 * math.sin(self.elapsed * 1.5 + index))
-            pygame.draw.circle(
-                self.screen,
-                (60, 78, 115),
-                (x, y),
-                1 if index % 3 else 2,
-            )
-
     def _draw_brand(self):
         self._text(
             self.screen,
             "2048",
             self.title_font,
             settings.LIGHT_TEXT_COLOR,
-            (settings.SCREEN_WIDTH // 2, 65),
+            (settings.SCREEN_WIDTH // 2, 55),
         )
 
-        pulse = 0.65 + 0.35 * math.sin(self.elapsed * 2.2)
-        accent_width = int(66 + 12 * pulse)
+        accent_width = 72
         accent_rect = pygame.Rect(
             settings.SCREEN_WIDTH // 2 - accent_width // 2,
-            116,
+            100,
             accent_width,
             4,
         )
@@ -179,23 +138,9 @@ class Renderer:
             "СОБИРАЙ ЧИСЛА. СОЗДАЙ 2048.",
             self.subtitle_font,
             settings.SECONDARY_TEXT_COLOR,
-            (settings.SCREEN_WIDTH // 2, 145),
+            (settings.SCREEN_WIDTH // 2, 122),
         )
 
-        badge = pygame.Rect(590, 54, 105, 28)
-        self._rounded_rect(
-            self.screen,
-            settings.PANEL_LIGHT_COLOR,
-            badge,
-            radius=14,
-        )
-        self._text(
-            self.screen,
-            "PUZZLE GAME",
-            self.tiny_font,
-            settings.ACCENT_CYAN,
-            badge.center,
-        )
 
     def _draw_score_card(self, rect, label, value, accent, flash=False):
         shadow = rect.move(0, 5)
@@ -248,14 +193,14 @@ class Renderer:
         self._draw_brand()
 
         self._draw_score_card(
-            pygame.Rect(110, 166, 185, 64),
+            pygame.Rect(45, 138, 165, 54),
             "ТЕКУЩИЙ СЧЁТ",
             int(round(self.displayed_score)),
             settings.ACCENT_COLOR,
             flash=game.new_score_flash > 0,
         )
         self._draw_score_card(
-            pygame.Rect(307, 166, 185, 64),
+            pygame.Rect(220, 138, 165, 54),
             "ЛУЧШИЙ РЕЗУЛЬТАТ",
             game.best_score,
             settings.ACCENT_CYAN,
@@ -443,21 +388,15 @@ class Renderer:
 
         self._rounded_rect(
             self.screen,
-            (7, 10, 18),
-            board_rect.move(0, 10),
-            radius=24,
-        )
-        self._rounded_rect(
-            self.screen,
             settings.BOARD_COLOR,
             board_rect,
-            radius=24,
+            radius=8,
         )
         self._rounded_rect(
             self.screen,
             settings.PANEL_BORDER_COLOR,
             board_rect,
-            radius=24,
+            radius=8,
             width=1,
         )
 
@@ -637,7 +576,7 @@ class Renderer:
             )
 
     def _draw_footer(self):
-        footer_rect = pygame.Rect(110, 850, 580, 48)
+        footer_rect = pygame.Rect(35, 690, 530, 42)
         self._rounded_rect(
             self.screen,
             settings.PANEL_COLOR,
@@ -769,7 +708,7 @@ class Renderer:
 
         self._draw_confetti()
 
-        dialog = pygame.Rect(125, 410, 550, 240)
+        dialog = pygame.Rect(40, 300, 520, 200)
         self._rounded_rect(
             self.screen,
             (8, 11, 20),
