@@ -1,5 +1,3 @@
-
-
 import random
 
 from game_2048.settings import GRID_SIZE

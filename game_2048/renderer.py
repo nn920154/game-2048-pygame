@@ -1,5 +1,3 @@
-"""Анимированная отрисовка современной версии 2048 на Pygame"""
-
 import math
 import pygame
 from game_2048 import settings
