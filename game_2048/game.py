@@ -55,7 +55,6 @@ class Game:
         self.new_score_flash = 0.0
 
     def move(self, direction):
-        
         if self.game_over or self.is_animating:
             return False
 

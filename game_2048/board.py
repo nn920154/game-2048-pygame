@@ -6,7 +6,6 @@ from game_2048.settings import GRID_SIZE
 
 
 class Board:
-    
 
     def __init__(self):
         self.grid = []
