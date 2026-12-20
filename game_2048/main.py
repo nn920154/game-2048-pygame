@@ -7,9 +7,9 @@ from game_2048 import settings
 from game_2048.game import Game
 from game_2048.renderer import Renderer
 
-
+#Запускает игру и управляет главным циклом
 def main():
-    """Запускает игру и управляет главным циклом."""
+    
     pygame.init()
 
     screen = pygame.display.set_mode(
