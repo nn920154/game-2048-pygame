@@ -19,9 +19,8 @@ def ease_out_back(value):
     c3 = c1 + 1
     return 1 + c3 * (value - 1) ** 3 + c1 * (value - 1) ** 2
 
-
+#Отвечает за графику, плавные переходы и декоративные эффекты
 class Renderer:
-    """Отвечает за графику, плавные переходы и декоративные эффекты."""
 
     def __init__(self, screen):
         self.screen = screen
@@ -79,9 +78,9 @@ class Renderer:
             + row * (settings.TILE_SIZE + settings.GAP)
         )
         return pygame.Rect(x, y, settings.TILE_SIZE, settings.TILE_SIZE)
-
+#Обновляет фон, плавный счёт, конфетти и визуальные эффекты
     def update(self, dt, game=None):
-        """Обновляет фон, плавный счёт, конфетти и визуальные эффекты."""
+        
         self.elapsed += dt
 
         if game is not None:
@@ -343,18 +342,18 @@ class Renderer:
             radius=16,
             width=1,
         )
-
+#Возвращает закэшированный шрифт, не создавая его каждый кадр
     def _get_tile_font(self, size):
-        """Возвращает закэшированный шрифт, не создавая его каждый кадр."""
+        
         size = max(16, int(size))
         if size not in self.font_cache:
             self.font_cache[size] = pygame.font.SysFont(
                 "arial", size, bold=True
             )
         return self.font_cache[size]
-
+#Рисует плитку
     def _draw_number_tile(self, rect, value, scale=1.0, alpha=255):
-        """Рисует плитку с масштабированием и прозрачностью."""
+        
         if scale <= 0:
             return
 
@@ -582,9 +581,9 @@ class Renderer:
             )
 
         return hidden_cells
-
+#Рисует расширяющиеся кольца вокруг объединённых плиток
     def _draw_merge_rings(self, game):
-        """Рисует расширяющиеся кольца вокруг объединённых плиток."""
+
         for ring in game.merge_rings:
             progress = 1.0 - clamp(
                 ring["life"] / ring["max_life"]
@@ -699,9 +698,9 @@ class Renderer:
             (footer_rect.right - 18, footer_rect.centery),
             anchor="midright",
         )
-
+#конфетти-анимация при победе
     def _start_confetti(self):
-        """Запускает лёгкую конфетти-анимацию при победе."""
+
         import random
 
         for _ in range(settings.CONFETTI_COUNT):
