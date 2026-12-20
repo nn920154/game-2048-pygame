@@ -111,13 +111,9 @@ class Renderer:
         self.screen.fill(settings.BACKGROUND_COLOR)
 
     def _draw_brand(self):
-        self._text(
-            self.screen,
-            "2048",
-            self.title_font,
-            settings.LIGHT_TEXT_COLOR,
-            (settings.SCREEN_WIDTH // 2, 55),
-        )
+        self._text(self.screen, "2048", self.title_font,
+                   settings.SECONDARY_TEXT_COLOR,
+                   (settings.SCREEN_WIDTH // 2, 55))
 
         accent_width = 72
         accent_rect = pygame.Rect(
@@ -143,29 +139,18 @@ class Renderer:
 
 
     def _draw_score_card(self, rect, label, value, accent, flash=False):
-        shadow = rect.move(0, 5)
-        self._rounded_rect(
-            self.screen, (9, 12, 21), shadow, radius=15
-        )
         self._rounded_rect(
             self.screen,
             settings.PANEL_COLOR,
             rect,
-            radius=15,
+            radius=5,
         )
         self._rounded_rect(
             self.screen,
             settings.PANEL_BORDER_COLOR,
             rect,
-            radius=15,
+            radius=5,
             width=1,
-        )
-
-        accent_rect = pygame.Rect(
-            rect.x + 13, rect.y + 14, 4, rect.height - 28
-        )
-        self._rounded_rect(
-            self.screen, accent, accent_rect, radius=2
         )
 
         self._text(
@@ -173,19 +158,19 @@ class Renderer:
             label,
             self.score_label_font,
             settings.MUTED_TEXT_COLOR,
-            (rect.x + 31, rect.y + 21),
+            (rect.x + 10, rect.y + 13),
             anchor="midleft",
         )
 
         value_color = (
-            settings.ACCENT_CYAN if flash else settings.LIGHT_TEXT_COLOR
+            settings.SECONDARY_TEXT_COLOR
         )
         self._text(
             self.screen,
             value,
             self.score_value_font,
             value_color,
-            (rect.x + 31, rect.y + 49),
+            (rect.x + 10, rect.y + 38),
             anchor="midleft",
         )
 
@@ -282,10 +267,9 @@ class Renderer:
         )
         self._rounded_rect(
             self.screen,
-            (47, 59, 83),
-            rect.inflate(-2, -2),
-            radius=16,
-            width=1,
+            settings.EMPTY_TILE_COLOR,
+            rect,
+            radius=5,
         )
 #Возвращает закэшированный шрифт, не создавая его каждый кадр
     def _get_tile_font(self, size):
@@ -307,23 +291,6 @@ class Renderer:
         )
 
         # У крупных плиток появляется мягкая цветная аура.
-        if value >= 128 and scale > 0.45:
-            glow = pygame.Surface(
-                (rect.width + 28, rect.height + 28),
-                pygame.SRCALPHA,
-            )
-            glow_alpha = 30 if value < 2048 else 58
-            pygame.draw.rect(
-                glow,
-                (*tile_color, glow_alpha),
-                pygame.Rect(8, 8, rect.width + 12, rect.height + 12),
-                border_radius=23,
-            )
-            self.screen.blit(
-                glow,
-                (rect.x - 14, rect.y - 14),
-            )
-
         width = max(1, int(rect.width * scale))
         height = max(1, int(rect.height * scale))
         scaled_rect = pygame.Rect(0, 0, width, height)
@@ -337,31 +304,11 @@ class Renderer:
 
         pygame.draw.rect(
             tile_surface,
-            (0, 0, 0, int(75 * alpha / 255)),
-            local_rect.move(0, 5),
-            border_radius=max(4, int(17 * scale)),
-        )
-        pygame.draw.rect(
-            tile_surface,
             (*tile_color, alpha),
             local_rect,
             border_radius=max(4, int(17 * scale)),
         )
 
-        highlight_color = tuple(
-            min(255, channel + 35) for channel in tile_color
-        )
-        pygame.draw.rect(
-            tile_surface,
-            (*highlight_color, int(alpha * 0.75)),
-            pygame.Rect(
-                local_rect.x + max(3, int(15 * scale)),
-                local_rect.y + max(3, int(10 * scale)),
-                max(4, width - max(6, int(30 * scale))),
-                max(2, int(3 * scale)),
-            ),
-            border_radius=2,
-        )
 
         if value >= 1024:
             font = self._get_tile_font(max(16, int(34 * scale)))
@@ -370,7 +317,8 @@ class Renderer:
         else:
             font = self._get_tile_font(max(18, int(48 * scale)))
 
-        text = font.render(str(value), True, settings.LIGHT_TEXT_COLOR)
+        text_color = (119, 110, 101) if value <= 4 else (249, 246, 242)
+        text = font.render(str(value), True, text_color)
         text.set_alpha(alpha)
         text_rect = text.get_rect(center=local_rect.center)
         tile_surface.blit(text, text_rect)
