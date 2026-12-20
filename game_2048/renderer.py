@@ -115,20 +115,6 @@ class Renderer:
                    settings.SECONDARY_TEXT_COLOR,
                    (settings.SCREEN_WIDTH // 2, 55))
 
-        accent_width = 72
-        accent_rect = pygame.Rect(
-            settings.SCREEN_WIDTH // 2 - accent_width // 2,
-            100,
-            accent_width,
-            4,
-        )
-        self._rounded_rect(
-            self.screen,
-            settings.ACCENT_COLOR,
-            accent_rect,
-            radius=2,
-        )
-
         self._text(
             self.screen,
             "СОБИРАЙ ЧИСЛА. СОЗДАЙ 2048.",
@@ -145,19 +131,11 @@ class Renderer:
             rect,
             radius=5,
         )
-        self._rounded_rect(
-            self.screen,
-            settings.PANEL_BORDER_COLOR,
-            rect,
-            radius=5,
-            width=1,
-        )
-
         self._text(
             self.screen,
             label,
             self.score_label_font,
-            settings.MUTED_TEXT_COLOR,
+            settings.SECONDARY_TEXT_COLOR,
             (rect.x + 10, rect.y + 13),
             anchor="midleft",
         )
@@ -212,12 +190,6 @@ class Renderer:
         )
         self._rounded_rect(
             self.screen,
-            (9, 12, 21),
-            button_rect.move(0, 5),
-            radius=15,
-        )
-        self._rounded_rect(
-            self.screen,
             button_color,
             button_rect,
             radius=15,
@@ -263,7 +235,7 @@ class Renderer:
             self.screen,
             settings.EMPTY_TILE_COLOR,
             rect,
-            radius=17,
+            radius=5,
         )
         self._rounded_rect(
             self.screen,
@@ -340,14 +312,6 @@ class Renderer:
             board_rect,
             radius=8,
         )
-        self._rounded_rect(
-            self.screen,
-            settings.PANEL_BORDER_COLOR,
-            board_rect,
-            radius=8,
-            width=1,
-        )
-
         for row in range(settings.GRID_SIZE):
             for col in range(settings.GRID_SIZE):
                 self._draw_empty_tile(self._tile_rect(row, col))
